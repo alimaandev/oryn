@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & ideas (GitHub Discussions)
+    url: https://github.com/alimaandev/oryn/discussions
+    about: Ask for help, show off your setup, or discuss ideas before opening an issue.
+  - name: Security policy
+    url: https://github.com/alimaandev/oryn/security/policy
+    about: Please report vulnerabilities privately — never in a public issue.
+  - name: Contributing guide
+    url: https://github.com/alimaandev/oryn/blob/main/CONTRIBUTING.md
+    about: Read how to set up the project, run checks and send a focused pull request.

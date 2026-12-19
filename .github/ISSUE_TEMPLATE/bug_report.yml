@@ -1,0 +1,107 @@
+name: Bug report
+description: Something in Oryn is broken or behaves unexpectedly.
+title: 'bug: '
+labels: ['bug']
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make Oryn better! Please include enough detail that the bug can be reproduced. Screenshots, short recordings and diagnostics from **Control Room → About** are very welcome.
+
+        Please do **not** paste personal file paths, window titles or media titles you do not want to share publicly.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before submitting
+      options:
+        - label: I am using the latest release (check the version in Control Room → About or the file properties).
+          required: true
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options:
+        - Windows 11
+        - Windows 10
+        - Something else (please explain below)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Oryn version
+      description: Found in Control Room → About, or in the file properties of oryn.exe.
+      placeholder: v0.1.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install Oryn?
+      options:
+        - One-line PowerShell installer (install.ps1)
+        - Portable oryn.exe
+        - oryn-windows-x64.zip
+        - Built from source
+    validations:
+      required: true
+
+  - type: input
+    id: display
+    attributes:
+      label: Display setup
+      description: Monitor resolution(s), scaling, and whether you use multiple monitors.
+      placeholder: '1920x1080 @ 125%, single monitor'
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug in your own words.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Be as specific as you can — which widget, popup or Control Room tab did you use?
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Logs, diagnostics or screenshots
+      description: |
+        Drag in screenshots or recordings here. Diagnostics can be copied from Control Room → About.
+        If the app failed to start, run it from a terminal (PowerShell) to capture output:
+        `.\oryn.exe`
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: extras
+    attributes:
+      label: Confirmation
+      options:
+        - label: I agree to follow this project's Code of Conduct.
+          required: true
