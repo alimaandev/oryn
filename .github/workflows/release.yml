@@ -1,0 +1,121 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to rebuild and publish (for example v0.1.0)'
+        required: true
+        type: string
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  CGO_ENABLED: '1'
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  release:
+    name: Build & publish Windows release
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run check
+          npm run build
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Set up MSYS2 (UCRT64 GCC + windres)
+        id: msys2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc
+
+      - name: Put the UCRT64 toolchain on PATH
+        shell: pwsh
+        run: |
+          $msys = '${{ steps.msys2.outputs.msys2-location }}'
+          if (-not $msys) { $msys = 'C:\msys64' }
+          $bin = Join-Path $msys 'ucrt64\bin'
+          Write-Host "Adding $bin to PATH"
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Compile Windows resources (icon + version info)
+        run: windres -O coff -I cmd/focusflow-wails -i cmd/focusflow-wails/oryn.rc -o cmd/focusflow-wails/rsrc_windows_amd64.syso
+
+      - name: Run Go tests
+        run: go test ./internal/platform ./internal/store ./internal/media ./internal/model ./internal/wailsapp -count=1
+
+      - name: Build oryn.exe and package release assets
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist, stage | Out-Null
+          go build -ldflags "-H=windowsgui -s -w" -o dist/oryn.exe ./cmd/focusflow-wails
+          if ($LASTEXITCODE -ne 0) { throw "go build failed" }
+
+          $version = (Get-Item dist/oryn.exe).VersionInfo
+          Write-Host "Built $($version.ProductName) $($version.FileVersion)"
+
+          Copy-Item dist/oryn.exe stage/oryn.exe
+          Copy-Item README.md, LICENSE, site/install.ps1 stage/
+          Compress-Archive -Path stage/* -DestinationPath dist/oryn-windows-x64.zip -Force
+
+          $lines = 'oryn.exe', 'oryn-windows-x64.zip' | ForEach-Object {
+            $hash = (Get-FileHash "dist/$_" -Algorithm SHA256).Hash.ToLower()
+            "$hash  $_"
+          }
+          [IO.File]::WriteAllText("$PWD/dist/SHA256SUMS.txt", ($lines -join "`n") + "`n")
+          Get-ChildItem dist | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          notes_file=".github/release-notes/${TAG}.md"
+          if [ -f "$notes_file" ]; then
+            notes_arg=(--notes-file "$notes_file")
+          else
+            notes_arg=(--generate-notes)
+          fi
+          assets=(dist/oryn.exe dist/oryn-windows-x64.zip dist/SHA256SUMS.txt)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG exists — updating assets."
+            gh release upload "$TAG" "${assets[@]}" --clobber
+            gh release edit "$TAG" --title "Oryn $TAG" --latest "${notes_arg[@]}"
+          else
+            echo "Creating release $TAG."
+            gh release create "$TAG" "${assets[@]}" --title "Oryn $TAG" --latest "${notes_arg[@]}"
+          fi
+          gh release view "$TAG" --json url,assets --jq '{url, assets: [.assets[].name]}'
