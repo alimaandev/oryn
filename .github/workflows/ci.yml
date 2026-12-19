@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'site/**'
+      - 'LICENSE'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CGO_ENABLED: '1'
+
+jobs:
+  build:
+    name: Build & test (Windows x64)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Type-check frontend
+        working-directory: frontend
+        run: npm run check
+
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Set up MSYS2 (UCRT64 GCC + windres)
+        id: msys2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc
+
+      - name: Put the UCRT64 toolchain on PATH
+        shell: pwsh
+        run: |
+          $msys = '${{ steps.msys2.outputs.msys2-location }}'
+          if (-not $msys) { $msys = 'C:\msys64' }
+          $bin = Join-Path $msys 'ucrt64\bin'
+          Write-Host "Adding $bin to PATH"
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Show toolchain versions
+        shell: bash
+        run: |
+          gcc --version | head -n 1
+          windres --version | head -n 1
+          go version
+          node --version
+
+      - name: Compile Windows resources (icon + version info)
+        run: windres -O coff -I cmd/focusflow-wails -i cmd/focusflow-wails/oryn.rc -o cmd/focusflow-wails/rsrc_windows_amd64.syso
+
+      - name: Vet Go code
+        run: go vet -unsafeptr=false ./internal/platform ./internal/store ./internal/media ./internal/model ./internal/wailsapp ./cmd/focusflow-wails
+
+      - name: Run Go tests
+        run: go test ./internal/platform ./internal/store ./internal/media ./internal/model ./internal/wailsapp -count=1
+
+      - name: Build oryn.exe
+        run: go build -ldflags "-H=windowsgui -s -w" -o oryn.exe ./cmd/focusflow-wails
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: oryn-windows-x64
+          path: oryn.exe
+          if-no-files-found: error
+          retention-days: 14
