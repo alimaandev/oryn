@@ -1,21 +1,73 @@
 <div align="center">
-  <img src="frontend/src/lib/assets/oryn-logo.png" alt="Oryn logo" width="150" />
+  <img src="frontend/src/lib/assets/oryn-logo.png" alt="Oryn logo" width="130" />
   <h1>Oryn</h1>
-  <p><strong>A pixel-art desktop panel for Windows.</strong><br />
-  App launcher, window switcher, Now Playing media controls and system status — in one slim, always-ready top bar.</p>
+  <p><strong>Your desktop, but pixel-art.</strong><br />
+  A free, open-source pixel-art top bar and desktop panel for Windows 10/11 — app launcher, Spaces window switcher, Now Playing media controls, quick settings and a Control Room, in one slim always-ready bar.</p>
   <p>
-    <a href="#quick-start"><img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-4D6BFE?style=flat-square" alt="Platform: Windows 10 and 11" /></a>
-    <a href="go.mod"><img src="https://img.shields.io/badge/Stack-Go%20%C2%B7%20Wails%20v3%20%C2%B7%20Svelte%205-FF6B57?style=flat-square" alt="Stack: Go, Wails v3, Svelte 5" /></a>
+    <a href="https://github.com/alimaandev/oryn/releases/latest"><img src="https://img.shields.io/github/v/release/alimaandev/oryn?style=flat-square&color=FF6B57&label=release" alt="Latest release" /></a>
+    <a href="https://github.com/alimaandev/oryn/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/alimaandev/oryn/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/alimaandev/oryn?style=flat-square&color=3DA639" alt="License: MIT" /></a>
-    <a href="https://github.com/alimaandev/oryn/commits/main"><img src="https://img.shields.io/github/last-commit/alimaandev/oryn/main?style=flat-square&color=7CC6F2" alt="Last commit" /></a>
+    <a href="https://alimaandev.github.io/oryn/"><img src="https://img.shields.io/badge/website-alimaandev.github.io%2Foryn-FFD166?style=flat-square" alt="Website: alimaandev.github.io/oryn" /></a>
+    <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-4D6BFE?style=flat-square" alt="Platform: Windows 10 and 11" />
+    <img src="https://img.shields.io/badge/Stack-Go%20%C2%B7%20Wails%20v3%20%C2%B7%20Svelte%205-FF6B57?style=flat-square" alt="Stack: Go, Wails v3, Svelte 5" />
+  </p>
+  <p>
+    <a href="https://github.com/alimaandev/oryn/releases/latest/download/oryn.exe"><img src="https://img.shields.io/badge/Download-oryn.exe-FF6B57?style=for-the-badge&logo=windows11&logoColor=1B1420" alt="Download oryn.exe" /></a>
+    &nbsp;
+    <a href="https://alimaandev.github.io/oryn/"><img src="https://img.shields.io/badge/Website-Landing_page-FFD166?style=for-the-badge&logo=githubpages&logoColor=1B1420" alt="Oryn landing page" /></a>
+    &nbsp;
+    <a href="https://github.com/alimaandev/oryn/stargazers"><img src="https://img.shields.io/github/stars/alimaandev/oryn?style=for-the-badge&color=7BD8A8&label=Star" alt="Star Oryn on GitHub" /></a>
+  </p>
+  <p>
+    <a href="https://alimaandev.github.io/oryn/">Website</a> ·
+    <a href="#install">Install</a> ·
+    <a href="#screenshots">Screenshots</a> ·
+    <a href="https://github.com/alimaandev/oryn/releases">Releases</a> ·
+    <a href="https://github.com/alimaandev/oryn/discussions">Discussions</a> ·
+    <a href="CONTRIBUTING.md">Contributing</a>
   </p>
 </div>
 
 <p align="center">
-  <img src="docs/screenshots/oryn-hero.png" alt="Oryn on Windows: the pixel-art top bar, the Control Room settings window and the Control Center popup" width="100%" />
+  <a href="https://alimaandev.github.io/oryn/">
+    <img src="docs/screenshots/oryn-demo.gif" alt="10-second animated tour of Oryn: the pixel-art top bar, the Control Center popup and the Control Room settings window" width="100%" />
+  </a>
+</p>
+<p align="center">
+  <sub><strong>10-second tour</strong> — real UI captures: top bar → Control Center → Control Room. <a href="site/assets/oryn-demo.mp4">Watch in HD (MP4)</a> · <a href="https://alimaandev.github.io/oryn/">Try the landing page</a></sub>
 </p>
 
 **Oryn** is a free, open-source **pixel-art desktop panel and top bar for Windows 10/11** — a retro, deeply customizable alternative to the default Windows taskbar. It is a native desktop app built with **Go**, **Wails v3**, **Svelte 5** and **SQLite**, and it talks directly to Windows through Win32, WMI, Core Audio, the WLAN API and the System Media Transport Controls (SMTC). Everything runs locally: no browser tabs, no accounts, no telemetry.
+
+## Install
+
+**One line** — paste this into PowerShell. It downloads the latest release from GitHub, installs to `%LOCALAPPDATA%\Programs\Oryn\oryn.exe`, adds Start Menu and Desktop shortcuts, and launches Oryn. No admin rights are required.
+
+```powershell
+irm https://alimaandev.github.io/oryn/install.ps1 | iex
+```
+
+Prefer to do it by hand? Grab the assets from the [latest release](https://github.com/alimaandev/oryn/releases/latest):
+
+| Download | What it is |
+| --- | --- |
+| [`oryn.exe`](https://github.com/alimaandev/oryn/releases/latest/download/oryn.exe) | Portable Windows x64 executable (~15 MB) with the Oryn icon and version info baked in |
+| [`oryn-windows-x64.zip`](https://github.com/alimaandev/oryn/releases/latest/download/oryn-windows-x64.zip) | `oryn.exe` + README + LICENSE + `install.ps1` |
+| [`SHA256SUMS.txt`](https://github.com/alimaandev/oryn/releases/latest/download/SHA256SUMS.txt) | SHA-256 checksums for the downloads above |
+
+| Requirement | Notes |
+| --- | --- |
+| **Windows 10 or 11 (x64)** | Tested on Windows 11. |
+| **Microsoft Edge WebView2 runtime** | Preinstalled on current Windows 11; [install it](https://developer.microsoft.com/microsoft-edge/webview2/) if it is missing. |
+
+```powershell
+.\oryn.exe              # start Oryn (or focus the running instance)
+.\oryn.exe -settings    # open the Control Room in the running instance
+```
+
+Oryn appears as a floating bar on your chosen monitor. Open the Control Room at any time with `oryn.exe -settings` or from the bar. Settings, pinned apps, widgets and shortcuts survive restarts in `%APPDATA%\Oryn\oryn.db`.
+
+**Uninstall** — delete `%LOCALAPPDATA%\Programs\Oryn`, remove the Oryn shortcuts (Start Menu / Desktop), and optionally delete `%APPDATA%\Oryn` to clear your settings. No services, no registry maze.
 
 ## Features
 
@@ -65,6 +117,10 @@ Every widget can be shown, hidden, aligned left / center / right and reordered f
 
 ## Screenshots
 
+<p align="center">
+  <img src="docs/screenshots/oryn-hero.png" alt="Oryn on Windows: the pixel-art top bar, the Control Room settings window and the Control Center popup" width="100%" />
+</p>
+
 | Control Center | Control Room |
 | --- | --- |
 | <img src="docs/screenshots/oryn-control-center.png" alt="Oryn Control Center popup with quick tiles, Now Playing card, volume slider and power controls" width="250" /> | <img src="docs/screenshots/oryn-control-room.png" alt="Oryn Control Room settings window showing the Widgets tab and Now Playing row" width="640" /> |
@@ -73,43 +129,7 @@ Every widget can be shown, hidden, aligned left / center / right and reordered f
   <img src="docs/screenshots/oryn-bar.png" alt="The Oryn top bar: launcher, pinned apps, Spaces switcher, Now Playing pill, status cluster and pixel clock" width="100%" />
 </p>
 
-## Quick start
-
-**Requirements**
-
-| Requirement | Notes |
-| --- | --- |
-| **Windows 10 or 11 (x64)** | Uses the Microsoft Edge WebView2 runtime, preinstalled on current Windows 11. |
-| **Go 1.27.4+** | As pinned in `go.mod`. |
-| **Node.js 20+ and npm** | Needed to build the Svelte frontend. |
-| **MinGW-w64 GCC** | `CGO_ENABLED=1` is required for SQLite and the Core Audio helpers — keep `gcc` on your `PATH`. |
-
-**Build and run** (PowerShell)
-
-```powershell
-git clone https://github.com/alimaandev/oryn.git
-cd oryn\frontend
-npm install
-npm run build
-cd ..
-go build -ldflags="-H windowsgui -s -w" -o oryn.exe ./cmd/focusflow-wails
-.\oryn.exe
-```
-
-> `frontend/dist` is generated and not committed, but it is embedded into Go with `go:embed` — build it before running `go build`.
-
-Oryn appears as a floating bar on your chosen monitor. Open the Control Room at any time with `.\oryn.exe -settings`; if Oryn is already running, the command is forwarded to it.
-
-## Usage
-
-```powershell
-.\oryn.exe              # start Oryn (or focus the running instance)
-.\oryn.exe -settings    # open the Control Room in the running instance
-```
-
-- **Panel** — the bar docks to the top of the selected monitor. Drag-free by design: pick monitor, width, height and margins in **Control Room → Panel**.
-- **Control Center** — click the Now Playing pill, the Quick Status cluster, or the clock's neighbours to open the relevant popup.
-- **Data** — delete or back up `%APPDATA%\Oryn\oryn.db` to reset or migrate your setup. Widget choices, appearance, pins and shortcuts survive restarts.
+The [landing page](https://alimaandev.github.io/oryn/) has the full interactive gallery, including a 10-second demo video (MP4 / WebM) and a copy-paste installer.
 
 ## How it works
 
@@ -136,7 +156,7 @@ A single Wails service exposes typed Go methods to the Svelte frontend and pushe
 
 | Path | Purpose |
 | --- | --- |
-| `cmd/focusflow-wails` | Wails app entry point: single-instance guard, window setup |
+| `cmd/focusflow-wails` | Wails app entry point: single-instance guard, window setup, icon and version resource |
 | `internal/wailsapp` | Wails service (bindings, events, state) and window geometry |
 | `internal/platform` | Native Windows integration: SMTC media, Core Audio, brightness, WLAN, window cycling, single instance, power actions |
 | `internal/media` | Now Playing polling service |
@@ -145,15 +165,42 @@ A single Wails service exposes typed Go methods to the Svelte frontend and pushe
 | `internal/launcher` | Start Menu, shortcut and UWP app indexing |
 | `internal/sysinfo` | System readings aggregation |
 | `frontend` | Svelte 5 + TypeScript UI (panel, popups, Control Room) |
-| `docs/screenshots` | Screenshots used in this README and early design captures |
+| `site` | Static landing page, installer script and demo media, deployed to GitHub Pages |
+| `docs/screenshots` | Screenshots and the animated demo GIF used in this README |
+| `.github` | CI, release and Pages workflows, issue forms, PR template and release notes |
 
 The Fyne-based prototype (`cmd/focusflow`, `internal/app`, `internal/panel`, `internal/settingsui`, `internal/ui`) is kept for reference only; `cmd/focusflow-wails` is the Oryn app.
+
+## Build from source
+
+**Requirements**
+
+| Requirement | Notes |
+| --- | --- |
+| **Windows 10 or 11 (x64)** | Uses the Microsoft Edge WebView2 runtime, preinstalled on current Windows 11. |
+| **Go 1.27.4+** | As pinned in `go.mod`. |
+| **Node.js 20+ and npm** | Needed to build the Svelte frontend (CI uses Node 22). |
+| **MinGW-w64 GCC** | `CGO_ENABLED=1` is required for SQLite and the Core Audio helpers — keep `gcc` on your `PATH`. |
+
+**Build and run** (PowerShell)
+
+```powershell
+git clone https://github.com/alimaandev/oryn.git
+cd oryn\frontend
+npm install
+npm run build
+cd ..
+go build -ldflags="-H windowsgui -s -w" -o oryn.exe ./cmd/focusflow-wails
+.\oryn.exe
+```
+
+> `frontend/dist` is generated and not committed, but it is embedded into Go with `go:embed` — build it before running `go build`. The exe icon and version resource ship as a prebuilt `cmd/focusflow-wails/rsrc_windows_amd64.syso`. If you change `oryn.rc` or the icon, rebuild it with `windres -O coff -I cmd/focusflow-wails -i cmd/focusflow-wails/oryn.rc -o cmd/focusflow-wails/rsrc_windows_amd64.syso` (MinGW-w64).
 
 ## Development
 
 ```powershell
-# Go unit tests
-go test ./internal/platform ./internal/store
+# Go unit tests (same command CI runs)
+go test ./internal/platform ./internal/store ./internal/media ./internal/model ./internal/wailsapp -count=1
 
 # Frontend type check and production build
 cd frontend
@@ -161,7 +208,7 @@ npm run check
 npm run build
 ```
 
-The Go tests cover platform helpers, the window-cycling ring buffer, single-instance ownership and message delivery, media app display names and timeline math, and the Now Playing widget upgrade seed.
+The Go tests cover platform helpers, the window-cycling ring buffer, single-instance ownership and message delivery, media app display names and timeline math, and the Now Playing widget upgrade seed. Automated tests never trigger real power actions.
 
 For live reload with the Wails v3 CLI:
 
@@ -169,7 +216,11 @@ For live reload with the Wails v3 CLI:
 wails3 dev
 ```
 
+Continuous integration runs on every push and pull request (`.github/workflows/ci.yml`); pushing a `v*` tag builds `oryn.exe`, packages the zip and publishes a GitHub Release (`.github/workflows/release.yml`); changes under `site/` deploy to GitHub Pages (`.github/workflows/pages.yml`).
+
 ## Limitations & roadmap
+
+Oryn is at **v0.1.0** and is honest about what is not finished yet — unsupported or unfinished features stay disabled and labelled as inactive in the UI.
 
 - Album art is not exposed through SMTC here, so Now Playing uses a pixel music tile.
 - Previous / next are enabled only when the active media session reports skip support (a single YouTube video does not).
@@ -177,16 +228,28 @@ wails3 dev
 - Brightness controls are disabled when the display does not expose brightness through WMI.
 - Auto-hide, screen-space reservation, tray icon and dragging the bar directly are **not yet active** and are shown as inactive in the Control Room.
 
-Ideas on the roadmap: album-art lookup, seek support, global hotkeys, a tray icon, auto-hide and third-party widgets.
+**Ideas on the roadmap — help is welcome:**
+
+- [ ] Album-art lookup for Now Playing
+- [ ] Seek / scrub timeline and global media hotkeys
+- [ ] Tray icon with quick toggles
+- [ ] Auto-hide, reserved screen space and dragging the panel
+- [ ] Brightness fallback (DXVA2 / DDC-CI) for displays without WMI brightness
+- [ ] Third-party widget and theme contributions
+
+Have an idea or want to pick one up? Open a [Discussion](https://github.com/alimaandev/oryn/discussions) or check the [good first issues](https://github.com/alimaandev/oryn/labels/good%20first%20issue).
 
 ## Contributing
 
-Contributions, bug reports and ideas are welcome.
+Contributions, bug reports and ideas are welcome — read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks and conventions.
 
-1. Open an issue to discuss a bug or a larger change before sending code.
-2. Keep pull requests focused; one feature or fix per PR.
-3. Run `go test ./internal/platform ./internal/store` and `npm run check` before submitting.
-4. Adding a widget? Update the model catalog, the panel renderer and the Widgets tab so it stays configurable.
+1. Open an issue or Discussion to flag a bug or a larger change before sending code.
+2. Keep pull requests focused: one feature or fix per PR.
+3. Run `go test ./internal/platform ./internal/store ./internal/media ./internal/model ./internal/wailsapp -count=1`, `npm run check` and `npm run build` before submitting.
+4. Adding a widget? Update the model catalog and store defaults, the panel renderer, the Widgets tab and the README so it stays configurable.
+5. UI changes need a screenshot or short recording in the PR.
+
+By participating you agree to our [Code of Conduct](CODE_OF_CONDUCT.md). Please report security issues privately as described in [SECURITY.md](SECURITY.md) — never in a public issue.
 
 ## License
 
@@ -197,3 +260,5 @@ Contributions, bug reports and ideas are welcome.
 - [Wails v3](https://v3.wails.io/), [Svelte 5](https://svelte.dev/) and [Fontsource](https://fontsource.org/)
 - Typefaces: Jersey 10, Pixelify Sans, Silkscreen and Plus Jakarta Sans (see `internal/assets/fonts/OFL.txt`)
 - Built with Go, SQLite and the Win32 / WinRT APIs
+
+<p align="center"><sub>Not affiliated with Microsoft. Windows is a trademark of Microsoft Corporation.</sub></p>
