@@ -1,8 +1,8 @@
 <div align="center">
   <img src="frontend/src/lib/assets/oryn-logo.png" alt="Oryn logo" width="130" />
   <h1>Oryn</h1>
-  <p><strong>Your desktop, but pixel-art.</strong><br />
-  A free, open-source pixel-art top bar and desktop panel for Windows 10/11 — app launcher, Spaces window switcher, Now Playing media controls, quick settings and a Control Room, in one slim always-ready bar.</p>
+  <p><strong>The windows taskbar alternative.</strong><br />
+  A free, open-source pixel-art top bar and desktop panel for Windows 10/11.</p>
   <p>
     <a href="https://github.com/alimaandev/oryn/releases/latest"><img src="https://img.shields.io/github/v/release/alimaandev/oryn?style=flat-square&color=FF6B57&label=release" alt="Latest release" /></a>
     <a href="https://github.com/alimaandev/oryn/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/alimaandev/oryn/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" /></a>
