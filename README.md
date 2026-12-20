@@ -222,6 +222,8 @@ Continuous integration runs on every push and pull request (`.github/workflows/c
 
 Oryn is at **v0.1.0** and is honest about what is not finished yet — unsupported or unfinished features stay disabled and labelled as inactive in the UI.
 
+Something not working? See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
+
 - Album art is not exposed through SMTC here, so Now Playing uses a pixel music tile.
 - Previous / next are enabled only when the active media session reports skip support (a single YouTube video does not).
 - Timeline progress is read-only — there is no seek-bar scrubbing yet.

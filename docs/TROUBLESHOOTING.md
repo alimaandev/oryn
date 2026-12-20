@@ -27,8 +27,8 @@ go build -ldflags="-H windowsgui -s -w" -o oryn.exe ./cmd/focusflow-wails
 
 ## App does not start, or the window is blank
 
-- Run `oryn.exe -settings` or `oryn.exe` from a terminal to see output. The release build is a GUI app, so errors may not show in a console window.
-- **Unverified:** what a blank window means in practice. Please include your Windows version, the WebView2 runtime version and any terminal output in a bug report.
+- The release build is a GUI app (built with `-H=windowsgui`), so it is not attached to a console. Running `oryn.exe` or `oryn.exe -settings` from PowerShell usually prints nothing, even when something is wrong. Do not rely on terminal output: note what you see on screen instead.
+- **Unverified:** what a blank window means in practice. Please include your Windows version, the WebView2 runtime version and what you see on screen in a bug report, plus any terminal output if you have it.
 
 ## Settings and where they are stored
 
@@ -47,10 +47,17 @@ Oryn disables a control rather than faking it. Two common cases:
 
 Play/pause is disabled when the media session does not report that it can toggle.
 
+Two more things look like missing controls but are current limits:
+
+- **Timeline seeking.** The timeline progress bar is read-only; there is no scrubbing yet.
+- **Album art.** Now Playing shows a pixel music tile instead of the album art, because album art is not read from the system media session (SMTC) yet.
+
 ## Features that are not active yet
 
 These are listed as inactive in the Control Room and in the README roadmap:
 
+- Album art in Now Playing (a pixel music tile is shown instead)
+- Timeline seeking (the progress bar is read-only)
 - Auto-hide
 - Reserved screen space
 - Tray icon
@@ -70,4 +77,4 @@ Include:
 2. WebView2 runtime version, if you know it
 3. Oryn version (`oryn.exe` release tag or commit)
 4. Steps to reproduce, and what you expected
-5. A screenshot, and any terminal output from running `oryn.exe` in a terminal
+5. A screenshot, and any terminal output if you have it (the release build usually prints nothing)
