@@ -22,27 +22,6 @@
     reveals.forEach((el) => el.classList.add('in'));
   }
 
-  /* ------------------------------------------------ star field */
-  const starsEl = document.getElementById('stars');
-  if (starsEl && !reduceMotion) {
-    const palette = ['#fff6e9', '#ffd166', '#7cc6f2', '#c7a6f5', '#ff9fb2'];
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < 44; i++) {
-      const dot = document.createElement('span');
-      dot.className = 'star';
-      const size = Math.random() < 0.74 ? 2 : 3;
-      dot.style.cssText =
-        'left:' + (Math.random() * 100).toFixed(2) + '%;' +
-        'top:' + (Math.random() * 100).toFixed(2) + '%;' +
-        'width:' + size + 'px;height:' + size + 'px;' +
-        '--c:' + palette[i % palette.length] + ';' +
-        '--dur:' + (2.8 + Math.random() * 4.2).toFixed(2) + 's;' +
-        '--delay:' + (-Math.random() * 7).toFixed(2) + 's;';
-      frag.appendChild(dot);
-    }
-    starsEl.appendChild(frag);
-  }
-
   /* ------------------------------------------------ sticky nav state */
   const nav = document.querySelector('.nav');
   if (nav) {
@@ -54,8 +33,12 @@
   /* ------------------------------------------------ copy buttons */
   const copyText = async (text) => {
     if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return;
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch (err) {
+        /* fall through to the legacy path */
+      }
     }
     const ta = document.createElement('textarea');
     ta.value = text;
